@@ -1,0 +1,28 @@
+import React from "react";
+import { Link } from "react-router";
+import AuthButtons from "./authButton";
+
+function Nav() {
+  return (
+    <div className="flex items-center justify-between px-6 py-3 bg-white shadow">
+      {/* Logo */}
+      <div className="text-lg font-bold text-green-700">
+        NicheFoods
+      </div>
+
+      {/* Right side */}
+      <div className="flex items-center gap-4">
+        {/* Search (placeholder) */}
+       
+        <Link to="/" className="hover:text-gray-300">Home</Link>
+          <Link to="/product" className="hover:text-gray-300">Product</Link>
+
+        {/* Auth Buttons */}
+        <AuthButtons />
+      </div>
+    </div>
+  );
+}
+
+export default Nav;
+
