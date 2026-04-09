@@ -15,16 +15,27 @@ import CartPage from './pages/cartPage.jsx'
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <Home/>,
+    element: <Layouts/>,
+    children:[
+      {
+        path:"/home",
+        element:<Home/>
+      },
+      {
+        path: "/product",
+        element: <Products/>,
+      },
+      {
+         path:"/detail/:id",
+        element :<SingleProductPage/>
+      },
+      {
+        path:"/cart",
+        element :<CartPage/>
+      },
+    ]
   },
-  {
-    path: "/product",
-    element: <Products/>,
-  },
-  {
-    path:"/detail/:id",
-    element :<SingleProductPage/>
-  },
+  
   {
     path:"/register",
     element :<Register/>
@@ -33,10 +44,7 @@ const router = createBrowserRouter([
     path:"/login",
     element :<Login/>
   },
-  {
-    path:"/cart",
-    element :<CartPage/>
-  },
+  
 ]);
 
 createRoot(document.getElementById('root')).render(

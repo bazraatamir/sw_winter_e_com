@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { login } from "../api/apiClient";
 import { useNavigate } from "react-router";
+import { setUser } from "../api/authservice";
 
 function Login() {
   const [email,setEmail]=useState()
@@ -11,6 +12,7 @@ function Login() {
       const user = await login(email,password)
       if(user.status == 200){
         setStatus(user.massege)
+        setUser(user)
         navigate("/");
 
       }

@@ -1,6 +1,9 @@
 const apiUrl = "http://localhost:9001"
 
 
+
+
+
 const getProducts = async () =>{
     let res = await fetch(`${apiUrl}/products`)
     let data = await res.json()
@@ -76,7 +79,6 @@ const login = async (email,password)=>{
         return {massege:"нууц үг буруу байна",status:401}
     }
 
-    localStorage.setItem("user",JSON.stringify(user))
     return {
         status:200,
         massege:"success",

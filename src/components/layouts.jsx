@@ -1,13 +1,16 @@
 import React from "react";
 import Nav from "./nav";
+import { Outlet } from "react-router";
 
-function Layouts({ children }) {
-    console.log(children)
-    return ( <>
+function Layouts() {
     
-    <Nav/>
-            {children}
-    </> );
+    return ( 
+    <>
+        <Nav/>
+        <Outlet/>     
+    </> 
+    );
 }
 
 export default Layouts;
+
